@@ -32,6 +32,7 @@ make          # tangle + 문서(PDF) 조판
 make tangle   # elliptic.w -> elliptic.go, elliptic_test.go
 make test     # go test ./...
 make doc      # elliptic.pdf (한글이라 luatex, 그림은 MetaPost)
+make twill    # gtwill로 쪽마다 미니 색인을 단 책꼴 elliptic-twill.pdf
 make clean    # 생성물 삭제 (.w 원본은 남김)
 ```
 

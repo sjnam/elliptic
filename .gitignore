@@ -11,3 +11,7 @@
 
 # Go
 /test/
+
+# make twill 생성물 (system.bux는 손으로 쓴 원본이라 커밋한다)
+/elliptic.aux
+/elliptic-twill.*
