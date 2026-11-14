@@ -3,7 +3,7 @@
 % 색인에 ???로 찍힐 이름들이다(점으로 고른 bits.Div64 같은 것은 gtwill이 알아서
 % 빼지만, 서술에서는 점 없이 |Div64|라고 부른다).
 %
-% 꾸러미 경로 |math/big|, |math/rand/v2|, |crypto/rand|는 gweave가 나눗셈으로
+% 패키지 경로 |math/big|, |math/rand/v2|, |crypto/rand|는 gweave가 나눗셈으로
 % 읽으므로 앞마디 math, crypto, v2가 이름이 된다. math는 math/big, math/bits,
 % math/rand/v2에 두루 나오므로 go list의 꼴을 빌려 math/...라 적는다. crypto는
 % 서술에 crypto/rand로만 나온다.
