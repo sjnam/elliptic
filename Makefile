@@ -1,11 +1,11 @@
 # 타원 곡선 문학적 프로그램 빌드용 Makefile.
 #
 #   make            # tangle + 문서 조판
-#   make tangle     # elliptic.w -> elliptic.go, elliptic_test.go
+#   make tangle     # elliptic.gw -> elliptic.go, elliptic_test.go
 #   make doc        # elliptic.pdf 조판 (한글이라 luatex)
 #   make twill      # gtwill로 오른쪽 쪽마다 미니 색인을 단 책꼴 elliptic-twill.pdf 조판
 #   make test       # go test ./...
-#   make clean      # 생성물 삭제 (.w 원본은 남김)
+#   make clean      # 생성물 삭제 (.gw 원본은 남김)
 #
 # 매크로(gwebmac.tex, kotexgweb.tex)는 설치된 texmf 트리에서 자동으로 찾는다.
 
@@ -16,7 +16,7 @@ REFSORT ?= gtwill-refsort
 LUATEX  ?= luatex
 WARNS   := 'Overfull\|Underfull\|Error\|Missing\|Undefined'
 
-WSRC := elliptic.w fp.w poly.w curve.w divpoly.w schoof.w dlp.w ecdsa.w
+WSRC := elliptic.gw fp.gw poly.gw curve.gw divpoly.gw schoof.gw dlp.gw ecdsa.gw
 
 .PHONY: all tangle doc twill test clean
 .DEFAULT_GOAL := all
@@ -26,14 +26,14 @@ all: tangle doc
 tangle: elliptic.go
 
 elliptic.go: $(WSRC)
-	$(GTANGLE) elliptic.w
+	$(GTANGLE) elliptic.gw
 
 doc: elliptic.pdf
 
-# 그림은 따로 만들 것이 없다. .w 안에 적힌 MetaPost 코드를 luamplib 이
+# 그림은 따로 만들 것이 없다. .gw 안에 적힌 MetaPost 코드를 luamplib 이
 # 조판 중에 직접 그리므로 mpost 를 돌릴 일이 없다.
 elliptic.pdf: $(WSRC)
-	$(GWEAVE) elliptic.w && luatex elliptic.tex </dev/null
+	$(GWEAVE) elliptic.gw && luatex elliptic.tex </dev/null
 
 # gtwill은 커누스의 CTWILL을 GWEB으로 옮긴 것이다: gtwill이 .tex와 .aux를 쓰고,
 # TeX 첫 판이 미니 색인 항목을 .mref로 내놓으면 gtwill-refsort가 그것을 가나다순으로
@@ -53,7 +53,7 @@ TWILL := $(LUATEX) --interaction=nonstopmode --jobname=elliptic-twill elliptic.t
 twill: elliptic-twill.pdf
 
 elliptic-twill.pdf: $(WSRC) system.bux
-	$(GTWILL) elliptic.w >/dev/null
+	$(GTWILL) elliptic.gw >/dev/null
 	@rm -f elliptic-twill.smref $@; $(TWILL); \
 	  $(REFSORT) < elliptic-twill.mref > elliptic-twill.smref && $(TWILL); \
 	  if [ -s $@ ]; then printf '%s: 조판 경고 %s개, ??? %s개\n' $@ \

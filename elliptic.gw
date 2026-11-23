@@ -116,13 +116,13 @@ import (
 	"testing"
 )
 
-@i fp.w
-@i poly.w
-@i curve.w
-@i divpoly.w
-@i schoof.w
-@i dlp.w
-@i ecdsa.w
+@i fp.gw
+@i poly.gw
+@i curve.gw
+@i divpoly.gw
+@i schoof.gw
+@i dlp.gw
+@i ecdsa.gw
 
 @* 짐을 풀며.
 짐을 풀 때가 되었다. 시계 산술에서 출발해 비트코인의 곡선에서 서명을
