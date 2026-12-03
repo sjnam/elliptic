@@ -1,40 +1,46 @@
-# 타원 곡선 답사기
+# A Field Trip through Elliptic Curves
 
-타원 곡선과 그 암호를 스스로 익히려고 쓴 [GWEB](https://github.com/sjnam/gweb)
-문학적 프로그램이다. `.gw` 원본 하나에서 Go 패키지 `elliptic`과 한글
-문서(PDF)가 함께 나온다.
+A literate program in [GWEB](https://github.com/sjnam/gweb), written to teach
+myself elliptic curves and their cryptography. A single `.gw` source yields both
+the Go package `elliptic` and a typeset document (PDF, in Korean).
 
-목적지는 두 곳이다. 하나는 곡선 위의 점을 세는 **Schoof 알고리즘**, 다른
-하나는 그 곡선을 무기로 쓰는 **타원 곡선 암호**(ECDSA)다. 가는 길에 유한체,
-다항식과 NTT 빠른 곱셈, 나눗셈 다항식, 이산 로그 공격 삼종을 지난다.
+The trip has two destinations. One is **Schoof's algorithm**, which counts the
+points on a curve; the other is **elliptic curve cryptography** (ECDSA), which
+puts such curves to work. Along the way we pass through finite fields,
+polynomials and fast multiplication by NTT, division polynomials, and three
+attacks on the discrete logarithm.
 
-## 층 구성
+## Layers
 
-| 장(`.gw`) | 내용 |
+| Chapter (`.gw`) | Contents |
 | --- | --- |
-| `fp.gw` | `uint64` 위의 유한체 $F_p$ 산술 ($p<2^{63}$) |
-| `poly.gw` | $F_p[x]$ 다항식과 세 소수 NTT + CRT 빠른 곱셈 |
-| `curve.gw` | `big.Int` 위의 군 법칙 (MetaPost 그림과 함께) |
-| `divpoly.gw` | 등분점을 붙드는 나눗셈 다항식 $\psi_n$ |
-| `schoof.gw` | 프로베니우스 특성 방정식으로 점 세기 |
+| `fp.gw` | Arithmetic in the finite field $F_p$ on `uint64` ($p<2^{63}$) |
+| `poly.gw` | Polynomials in $F_p[x]$, with fast multiplication by three-prime NTT + CRT |
+| `curve.gw` | The group law on `big.Int` (with MetaPost figures) |
+| `divpoly.gw` | Division polynomials $\psi_n$, which capture the torsion points |
+| `schoof.gw` | Counting points with the characteristic equation of Frobenius |
 | `dlp.gw` | Shanks, Pollard $\rho$, Pohlig–Hellman |
-| `ecdsa.gw` | secp256k1 위의 서명·검증 |
+| `ecdsa.gw` | Signing and verification on secp256k1 |
 
-낮은 층(유한체·다항식)은 속도가 생명이라 힙을 꺼리는 `uint64`로, 높은
-층(곡선·암호)은 256비트 수를 다뤄야 하니 `big.Int`로 짰다. Schoof가 두
-세계에 다리를 놓아 큰 곡선의 문제를 작은 체의 빠른 산술로 푼다 — 옛
-`big.Int` 전용 구현이 60비트 곡선에 며칠을 쓰던 것을 초 단위로 줄인 대목이다.
+The lower layers (finite fields, polynomials) live or die by speed, so they use
+`uint64` and stay off the heap. The upper layers (curves, cryptography) must
+handle 256-bit numbers, so they use `big.Int`. Schoof bridges the two worlds,
+solving a problem about a large curve with fast arithmetic in a small field.
+That is what cut the time for a 60-bit curve from days, in an older
+`big.Int`-only implementation, to seconds.
 
-## 빌드
+## Building
 
 ```bash
-make          # tangle + 문서(PDF) 조판
+make          # tangle + typeset the document (PDF)
 make tangle   # elliptic.gw -> elliptic.go, elliptic_test.go
 make test     # go test ./...
-make doc      # elliptic.pdf (한글이라 luatex, 그림은 MetaPost)
-make twill    # gtwill로 쪽마다 미니 색인을 단 책꼴 elliptic-twill.pdf
-make clean    # 생성물 삭제 (.gw 원본은 남김)
+make doc      # elliptic.pdf (luatex, for the Korean text; figures in MetaPost)
+make twill    # elliptic-twill.pdf, a book-style edition with mini-indexes on each page, via gtwill
+make clean    # remove generated files (the .gw sources stay)
 ```
 
-문서 조판에는 `gweave`/`gtangle`, `luatex`, `mpost`가 필요하고, GWEB 매크로
-(`kotexgweb.tex`, `gwebmac.tex`)는 설치된 texmf 트리에서 자동으로 찾는다.
+Typesetting the document requires `gweave`/`gtangle`, `luatex`, and the
+`luamplib` package, which draws the MetaPost figures during the TeX run. The GWEB
+macros (`kotexgweb.tex`, `gwebmac.tex`) are found automatically in the installed
+texmf tree.
